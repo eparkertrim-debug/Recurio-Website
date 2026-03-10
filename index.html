@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recurio — Membership Programs for Aesthetic Clinics</title>
+  <meta name="description" content="We build and run membership programs for aesthetic clinics. Recurring revenue. Automated. Done for you." />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:       #0D1B2A;
+      --navy-mid:   #13243A;
+      --navy-light: #1A2F45;
+      --teal:       #2ABFBF;
+      --teal-dim:   rgba(42,191,191,0.15);
+      --gold:       #C9A84C;
+      --gold-dim:   rgba(201,168,76,0.12);
+      --off-white:  #F4F0E8;
+      --muted:      #6E8499;
+      --border:     rgba(255,255,255,0.06);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--off-white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .display {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+    }
+    .display em { font-style: italic; color: var(--gold); }
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 500;
+    }
+    .body-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .body-text strong { color: var(--off-white); font-weight: 400; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 24px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(13,27,42,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: var(--teal);
+      position: relative;
+    }
+    .nav-logo-circle::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid rgba(42,191,191,0.15);
+    }
+    .nav-logo-name {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--off-white);
+      font-weight: 400;
+    }
+
+    .nav-cta {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--teal);
+      padding: 10px 22px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 60px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-bg-circle-1 {
+      width: 700px; height: 700px;
+      right: -200px; top: -100px;
+      border: 1px solid rgba(42,191,191,0.07);
+    }
+    .hero-bg-circle-2 {
+      width: 500px; height: 500px;
+      right: -80px; top: 20px;
+      border: 1px solid rgba(201,168,76,0.06);
+    }
+    .hero-bg-circle-3 {
+      width: 900px; height: 900px;
+      right: -350px; bottom: -300px;
+      border: 1px solid rgba(42,191,191,0.04);
+    }
+
+    /* Subtle glow */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 10%; right: 5%;
+      width: 500px; height: 500px;
+      background: radial-gradient(ellipse at center, rgba(42,191,191,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-headline {
+      font-size: clamp(52px, 7vw, 84px);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.4s;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 52px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.6s;
+    }
+    .hero-sub strong { color: var(--off-white); font-weight: 400; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.8s;
+    }
+
+    .btn-primary {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--teal);
+      padding: 16px 32px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-ghost {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--off-white); }
+    .btn-ghost span { font-size: 16px; }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.2s;
+    }
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--muted);
+      opacity: 0.4;
+    }
+    .scroll-text {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.5;
+    }
+
+    /* ── SECTION SHARED ── */
+    section {
+      padding: 120px 60px;
+      position: relative;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── PROBLEM SECTION ── */
+    .problem {
+      background: var(--navy-mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .problem-left .display {
+      font-size: clamp(36px, 4vw, 52px);
+      margin-bottom: 28px;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stat-item {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 300;
+      color: var(--teal);
+      line-height: 1;
+      min-width: 90px;
+    }
+    .stat-num .unit { font-size: 28px; }
+
+    .stat-desc {
+      padding-top: 8px;
+    }
+    .stat-desc strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--off-white);
+      margin-bottom: 6px;
+    }
+    .stat-desc p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 72px;
+    }
+    .how-header .display { font-size: clamp(36px, 4vw, 52px); }
+    .how-header .body-text { max-width: 320px; text-align: right; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .step-card {
+      background: var(--navy);
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: background 0.3s;
+    }
+    .step-card:hover { background: var(--navy-mid); }
+
+    .step-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--teal);
+      opacity: 0.35;
+      line-height: 1;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--off-white);
+      line-height: 1.3;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .step-tag {
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+      opacity: 0.7;
+    }
+
+    /* ── WHO WE WORK WITH ── */
+    .who {
+      background: var(--navy-mid);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 64px;
+    }
+
+    .who-card {
+      padding: 48px 40px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .who-card:hover { border-color: rgba(255,255,255,0.12); }
+
+    .who-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+    .who-card.teal-card::before { background: var(--teal); }
+    .who-card.gold-card::before { background: var(--gold); }
+
+    .who-card-eyebrow {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .who-card.teal-card .who-card-eyebrow { color: var(--teal); }
+    .who-card.gold-card .who-card-eyebrow { color: var(--gold); }
+
+    .who-card-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--off-white);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .who-card-body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .who-card-platforms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .platform-tag {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1px solid rgba(42,191,191,0.25);
+      padding: 5px 12px;
+      border-radius: 2px;
+    }
+
+    /* ── PRICING ── */
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+    .pricing-header .display { font-size: clamp(36px, 4vw, 52px); margin-top: 16px; }
+    .pricing-header .body-text { margin-top: 16px; max-width: 420px; margin-left: auto; margin-right: auto; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .pricing-card {
+      background: var(--navy);
+      padding: 48px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      background: var(--navy-mid);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      background: var(--teal);
+      color: var(--navy);
+      padding: 5px 14px;
+      font-weight: 500;
+      border-radius: 0 0 3px 3px;
+    }
+
+    .pricing-tier {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .pricing-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      font-weight: 300;
+      color: var(--off-white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .pricing-price .dollar {
+      font-size: 28px;
+      vertical-align: top;
+      margin-top: 12px;
+      display: inline-block;
+      color: var(--muted);
+    }
+    .pricing-price .period {
+      font-size: 14px;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .pricing-volume {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .pricing-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 32px;
+    }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .pricing-features li::before {
+      content: '—';
+      color: var(--teal);
+      opacity: 0.6;
+      font-size: 12px;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .pricing-cta {
+      margin-top: 36px;
+      display: block;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 14px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    .pricing-cta:hover { opacity: 0.8; }
+
+    .pricing-card.featured .pricing-cta {
+      background: var(--teal);
+      color: var(--navy);
+    }
+
+    .pricing-card:not(.featured) .pricing-cta {
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .pricing-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0.6;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      background: var(--navy-mid);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .cta-section .display {
+      font-size: clamp(44px, 6vw, 72px);
+      margin: 20px 0 28px;
+    }
+
+    .cta-section .body-text {
+      max-width: 460px;
+      margin: 0 auto 52px;
+      font-size: 16px;
+    }
+
+    .cta-email-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cta-email-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding-bottom: 4px;
+      transition: border-color 0.2s;
+    }
+    .cta-email-link:hover { border-color: var(--gold); }
+
+    .cta-or {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.4;
+    }
+
+    .cta-promise {
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0.5;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-logo-circle {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(42,191,191,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      color: var(--teal);
+    }
+    .footer-logo-name {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    footer p {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.4;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.hidden {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .reveal.hidden.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 28px; }
+      section { padding: 80px 28px; }
+      .hero { padding: 120px 28px 80px; }
+      .problem-grid { grid-template-columns: 1fr; gap: 48px; }
+      .how-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .how-header .body-text { text-align: left; max-width: 100%; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .who-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .hero-headline { font-size: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-circle">R</div>
+      <span class="nav-logo-name">Recurio</span>
+    </a>
+    <a href="mailto:hello@recurio.io" class="nav-cta">Get Started</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-circle hero-bg-circle-1"></div>
+    <div class="hero-bg-circle hero-bg-circle-2"></div>
+    <div class="hero-bg-circle hero-bg-circle-3"></div>
+    <div class="hero-content">
+      <div class="eyebrow hero-eyebrow">Done-for-you membership management for aesthetic clinics</div>
+      <h1 class="display hero-headline">
+        We build it.<br>We run it.<br>You collect <em>the revenue.</em>
+      </h1>
+      <p class="hero-sub">
+        The software exists. Clinics aren't using it — because software doesn't run itself. <strong>Recurio is not a platform. We are the team that builds, configures, and operates your entire membership program</strong> — automated follow-ups, lapse recovery, billing, weekly reports. Done for you, not handed to you.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:hello@recurio.io" class="btn-primary">Start the conversation</a>
+        <a href="#how" class="btn-ghost">See how it works <span>↓</span></a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="section-inner">
+      <div class="problem-grid">
+        <div class="problem-left reveal">
+          <div class="eyebrow" style="margin-bottom:20px;">The problem</div>
+          <h2 class="display">The software exists. Someone still has to run it.</h2>
+          <p class="body-text" style="margin-top:20px;">
+            Vagaro, Boulevard, Mindbody, Prospyr — they all have membership features. Most clinics either never turn them on, or turn them on and let them sit. <strong>A platform gives you tools. Recurio runs the program.</strong> There's no one on your team who has time to manage follow-up sequences, track lapsed patients, and interpret reports every week. That's what we do.
+          </p>
+        </div>
+        <div class="stat-row reveal">
+          <div class="stat-item">
+            <div class="stat-num" style="font-size:32px; padding-top:8px; line-height:1.2;">Most</div>
+            <div class="stat-desc">
+              <strong>Aesthetic patients don't rebook on their own</strong>
+              <p>Without a follow-up system, the majority of patients simply don't return — not because they were unhappy, but because nothing prompted them to.</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" style="color:var(--gold); font-size:32px; padding-top:8px; line-height:1.2;">More</div>
+            <div class="stat-desc">
+              <strong>Members visit more and spend more</strong>
+              <p>Membership programs drive measurably higher visit frequency and annual spend — consistently documented across medspa software platforms including Boulevard and Vagaro.</p>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" style="font-size:32px; padding-top:8px; line-height:1.2;">Once</div>
+            <div class="stat-desc">
+              <strong>You show up for setup. That's it.</strong>
+              <p>One onboarding call to get your program configured and live. After that, everything runs without you.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="section-inner">
+      <div class="how-header reveal">
+        <div>
+          <div class="eyebrow" style="margin-bottom:16px;">How it works</div>
+          <h2 class="display">Four steps.<br><em>Then it runs itself.</em></h2>
+        </div>
+        <p class="body-text">You show up for onboarding. Everything after that is automated.</p>
+      </div>
+      <div class="steps-grid reveal">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-title">Simple One-Time Setup</div>
+          <p class="step-desc">We configure your membership tier, connect your software or build your setup from scratch, and map your existing patient list. You show up for one call. You're live within a week.</p>
+          <div class="step-tag">One time</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-title">Automated Follow-Up Sequences</div>
+          <p class="step-desc">Every patient receives treatment-specific outreach timed to their treatment cycle — not generic blasts. The right message at the right moment converts far better.</p>
+          <div class="step-tag">Runs nightly</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-title">Lapse Recovery + Billing</div>
+          <p class="step-desc">Patients who go quiet get flagged and re-engaged automatically. Membership billing runs on its own. Revenue doesn't bleed silently anymore.</p>
+          <div class="step-tag">Continuous</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <div class="step-title">Monday Morning Report</div>
+          <p class="step-desc">Every Monday morning, you receive a clean revenue summary: active members, lapsed patients recovered, and what the membership program earned that week.</p>
+          <div class="step-tag">Weekly</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE WORK WITH -->
+  <section class="who">
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center; margin-bottom: 64px;">
+        <div class="eyebrow" style="margin-bottom:16px;">Who we work with</div>
+        <h2 class="display" style="font-size: clamp(36px,4vw,52px);">We work with <em>every</em> clinic.</h2>
+        <p class="body-text" style="margin-top:16px; max-width:480px; margin-left:auto; margin-right:auto;">
+          Whether you're already paying for software with a membership feature, or starting from zero — Recurio gets you live.
+        </p>
+      </div>
+      <div class="who-grid">
+        <div class="who-card teal-card reveal">
+          <div class="who-card-eyebrow">Already on medspa software?</div>
+          <div class="who-card-headline">We activate what you're already paying for.</div>
+          <p class="who-card-body">
+            Most medspa platforms — Vagaro, Boulevard, Mindbody — include a membership feature that clinics never turn on. We configure it, automate it, and run it. No software migration. No new tools. Just ROI from something you're already paying for.
+          </p>
+          <div class="who-card-platforms">
+            <span class="platform-tag">Vagaro</span>
+            <span class="platform-tag">Boulevard</span>
+            <span class="platform-tag">Mindbody</span>
+            <span class="platform-tag">+ others</span>
+          </div>
+        </div>
+        <div class="who-card gold-card reveal">
+          <div class="who-card-eyebrow" style="color:var(--gold);">No membership platform yet?</div>
+          <div class="who-card-headline">We build it from the ground up.</div>
+          <p class="who-card-body">
+            No existing software required. We design your membership structure, configure all the tools, and get you live. Patient data is managed through <strong style="color:var(--off-white);">Recurio's secure upload portal</strong> — your team logs in, uploads a patient list update whenever you have new visits, and everything else runs automatically. One simple upload, nothing else on your plate.
+          </p>
+          <div class="who-card-platforms" style="margin-top:24px;">
+            <span class="platform-tag" style="color:var(--gold); border-color:rgba(201,168,76,0.25);">Secure portal</span>
+            <span class="platform-tag" style="color:var(--gold); border-color:rgba(201,168,76,0.25);">HIPAA compliant</span>
+            <span class="platform-tag" style="color:var(--gold); border-color:rgba(201,168,76,0.25);">No software migration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VS SECTION -->
+  <section id="vs" style="background: var(--navy);">
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center; margin-bottom:64px;">
+        <div class="eyebrow" style="margin-bottom:16px;">Why not just use the software?</div>
+        <h2 class="display" style="font-size:clamp(32px,4vw,48px);">Other platforms sell you tools.<br><em>We do the work.</em></h2>
+        <p class="body-text" style="max-width:520px; margin: 16px auto 0;">Prospyr, Aesthetic Record, MemberPoint — good software. Still requires your team to run it. Recurio is a managed service, not a platform.</p>
+      </div>
+      <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden;">
+
+        <div style="background:var(--navy-mid); padding:48px 40px;">
+          <div style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:24px;">Other membership software</div>
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <span style="color:#C0392B; font-size:16px; margin-top:2px;">✕</span>
+              <div>
+                <div style="font-size:14px; font-weight:500; color:var(--off-white); margin-bottom:4px;">Requires full software migration</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.6;">Replace your entire booking, scheduling, and payment stack to get a membership feature.</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <span style="color:#C0392B; font-size:16px; margin-top:2px;">✕</span>
+              <div>
+                <div style="font-size:14px; font-weight:500; color:var(--off-white); margin-bottom:4px;">Your team still runs it</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.6;">The software gives you the tools. Someone on your team still configures sequences, chases lapsed patients, and reads the reports.</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <span style="color:#C0392B; font-size:16px; margin-top:2px;">✕</span>
+              <div>
+                <div style="font-size:14px; font-weight:500; color:var(--off-white); margin-bottom:4px;">Built for mid-to-large practices</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.6;">Priced and designed for clinics with full admin teams. Independent clinics pay for features they'll never use.</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <span style="color:#C0392B; font-size:16px; margin-top:2px;">✕</span>
+              <div>
+                <div style="font-size:14px; font-weight:500; color:var(--off-white); margin-bottom:4px;">Onboarding takes weeks</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.6;">Staff retraining, data migration, downtime. A project, not a solution.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--navy); padding:48px 40px; border-left:2px solid var(--teal);">
+          <div style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--teal); margin-bottom:24px;">Recurio</div>
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <span style="color:var(--teal); font-size:16px; margin-top:2px;">✓</span>
+              <div>
+                <div style="font-size:14px; font-weight:500; color:var(--off-white); margin-bottom:4px;">No software migration. Ever.</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.6;">We work with your existing software, or build the setup from scratch. Nothing changes in how you run your clinic.</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <span style="color:var(--teal); font-size:16px; margin-top:2px;">✓</span>
+              <div>
+                <div style="font-size:14px; font-weight:500; color:var(--off-white); margin-bottom:4px;">We run everything</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.6;">Follow-up sequences, lapse recovery, billing management, reporting. You get a Monday morning summary. That's your only touchpoint.</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <span style="color:var(--teal); font-size:16px; margin-top:2px;">✓</span>
+              <div>
+                <div style="font-size:14px; font-weight:500; color:var(--off-white); margin-bottom:4px;">Built specifically for independent clinics</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.6;">Flat monthly fee. No bloated feature sets. No enterprise contracts. Sized for 2–8 injector practices.</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <span style="color:var(--teal); font-size:16px; margin-top:2px;">✓</span>
+              <div>
+                <div style="font-size:14px; font-weight:500; color:var(--off-white); margin-bottom:4px;">Simple setup, then hands-off</div>
+                <div style="font-size:12px; color:var(--muted); line-height:1.6;">One setup call. Your program is live. After that, Recurio handles everything automatically.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="section-inner">
+      <div class="pricing-header reveal">
+        <div class="eyebrow">Pricing</div>
+        <h2 class="display">Flat monthly fee.<br><em>No revenue share. Ever.</em></h2>
+        <p class="body-text">One price. Everything included. Cancel anytime.</p>
+      </div>
+      <div class="pricing-grid reveal">
+
+        <!-- Starter -->
+        <div class="pricing-card">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-price">
+            <span class="dollar">$</span>397<span class="period">/mo</span>
+          </div>
+          <div class="pricing-volume">Up to 150 patients</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Membership program setup</li>
+            <li>Automated follow-up sequences</li>
+            <li>Lapse recovery system</li>
+            <li>Membership billing management</li>
+            <li>Weekly Monday report</li>
+            <li>Works with your existing software or built from scratch</li>
+          </ul>
+          <a href="mailto:hello@recurio.io" class="pricing-cta">Get started</a>
+        </div>
+
+        <!-- Growth -->
+        <div class="pricing-card featured">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-tier">Growth</div>
+          <div class="pricing-price">
+            <span class="dollar">$</span>547<span class="period">/mo</span>
+          </div>
+          <div class="pricing-volume">Up to 400 patients</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Everything in Starter</li>
+            <li>Advanced segmentation by treatment type</li>
+            <li>Custom follow-up cadence per patient</li>
+            <li>Priority onboarding support</li>
+            <li>Enhanced weekly report with trend data</li>
+          </ul>
+          <a href="mailto:hello@recurio.io" class="pricing-cta">Get started</a>
+        </div>
+
+        <!-- Scale -->
+        <div class="pricing-card">
+          <div class="pricing-tier">Scale</div>
+          <div class="pricing-price">
+            <span class="dollar">$</span>697<span class="period">/mo</span>
+          </div>
+          <div class="pricing-volume">Unlimited patients</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Everything in Growth</li>
+            <li>API integrations with your software</li>
+            <li>Multi-location support</li>
+            <li>Custom reporting dashboard</li>
+            <li>Dedicated account management</li>
+          </ul>
+          <a href="mailto:hello@recurio.io" class="pricing-cta">Get started</a>
+        </div>
+
+      </div>
+      <p class="pricing-note reveal">No contracts. No setup fees. No revenue share — ever.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="section-inner">
+      <div class="eyebrow reveal">Ready to stop the bleed?</div>
+      <h2 class="display reveal">Your membership program<br>can be live <em>faster than you think.</em></h2>
+      <p class="body-text reveal">
+        Send us a message. We'll map out your program and have you onboarded within 48 hours of your first reply.
+      </p>
+      <div class="cta-email-box reveal">
+        <div class="btn-primary" style="font-size:12px; letter-spacing:2px;">
+          <a href="mailto:hello@recurio.io" style="color:var(--navy); text-decoration:none;">Email hello@recurio.io →</a>
+        </div>
+        <div class="cta-or">or DM us on Instagram @recurio.io</div>
+        <div class="cta-promise">We respond within 24 hours.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <div class="footer-logo-circle">R</div>
+      <span class="footer-logo-name">Recurio</span>
+    </div>
+    <p>© 2026 Recurio. All rights reserved.</p>
+    <p>hello@recurio.io</p>
+  </footer>
+
+  <script>
+    const 
