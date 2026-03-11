@@ -723,6 +723,20 @@
       transform: translateY(0);
     }
 
+    /* ── VS GRID ── */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .vs-col { padding: 48px 40px; }
+    .vs-col-left { background: var(--navy-mid); }
+    .vs-col-right { background: var(--navy); border-left: 2px solid var(--teal); }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       nav { padding: 20px 28px; }
@@ -735,11 +749,14 @@
       .who-grid { grid-template-columns: 1fr; }
       .pricing-grid { grid-template-columns: 1fr; }
       footer { flex-direction: column; gap: 16px; text-align: center; }
+      .vs-grid { grid-template-columns: 1fr; }
+      .vs-col-right { border-left: none; border-top: 2px solid var(--teal); }
     }
 
     @media (max-width: 600px) {
       .steps-grid { grid-template-columns: 1fr; }
       .hero-headline { font-size: 42px; }
+      .vs-col { padding: 36px 24px; }
     }
   </style>
 </head>
@@ -751,7 +768,7 @@
       <div class="nav-logo-circle">R</div>
       <span class="nav-logo-name">Recurio</span>
     </a>
-    <a href="mailto:hello@recurio.io" class="nav-cta">Get Started</a>
+    <a href="/cdn-cgi/l/email-protection#731b161f1f1c3301161006011a1c5d1a1c" class="nav-cta">Get Started</a>
   </nav>
 
   <!-- HERO -->
@@ -768,7 +785,7 @@
         The software exists. Clinics aren't using it — because software doesn't run itself. <strong>Recurio is not a platform. We are the team that builds, configures, and operates your entire membership program</strong> — automated follow-ups, lapse recovery, billing, weekly reports. Done for you, not handed to you.
       </p>
       <div class="hero-actions">
-        <a href="mailto:hello@recurio.io" class="btn-primary">Start the conversation</a>
+        <a href="/cdn-cgi/l/email-protection#b2dad7dededdf2c0d7d1c7c0dbdd9cdbdd" class="btn-primary">Start the conversation</a>
         <a href="#how" class="btn-ghost">See how it works <span>↓</span></a>
       </div>
     </div>
@@ -903,9 +920,9 @@
         <h2 class="display" style="font-size:clamp(32px,4vw,48px);">Other platforms sell you tools.<br><em>We do the work.</em></h2>
         <p class="body-text" style="max-width:520px; margin: 16px auto 0;">Prospyr, Aesthetic Record, MemberPoint — good software. Still requires your team to run it. Recurio is a managed service, not a platform.</p>
       </div>
-      <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden;">
+      <div class="reveal vs-grid">
 
-        <div style="background:var(--navy-mid); padding:48px 40px;">
+        <div class="vs-col vs-col-left">
           <div style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:24px;">Other membership software</div>
           <div style="display:flex; flex-direction:column; gap:18px;">
             <div style="display:flex; gap:14px; align-items:flex-start;">
@@ -939,7 +956,7 @@
           </div>
         </div>
 
-        <div style="background:var(--navy); padding:48px 40px; border-left:2px solid var(--teal);">
+        <div class="vs-col vs-col-right">
           <div style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--teal); margin-bottom:24px;">Recurio</div>
           <div style="display:flex; flex-direction:column; gap:18px;">
             <div style="display:flex; gap:14px; align-items:flex-start;">
@@ -1003,7 +1020,7 @@
             <li>Weekly Monday report</li>
             <li>Works with your existing software or built from scratch</li>
           </ul>
-          <a href="mailto:hello@recurio.io" class="pricing-cta">Get started</a>
+          <a href="/cdn-cgi/l/email-protection#137b767f7f7c5361767066617a7c3d7a7c" class="pricing-cta">Get started</a>
         </div>
 
         <!-- Growth -->
@@ -1022,7 +1039,7 @@
             <li>Priority onboarding support</li>
             <li>Enhanced weekly report with trend data</li>
           </ul>
-          <a href="mailto:hello@recurio.io" class="pricing-cta">Get started</a>
+          <a href="/cdn-cgi/l/email-protection#0f676a6363604f7d6a6c7a7d6660216660" class="pricing-cta">Get started</a>
         </div>
 
         <!-- Scale -->
@@ -1040,7 +1057,7 @@
             <li>Custom reporting dashboard</li>
             <li>Dedicated account management</li>
           </ul>
-          <a href="mailto:hello@recurio.io" class="pricing-cta">Get started</a>
+          <a href="/cdn-cgi/l/email-protection#b6ded3dadad9f6c4d3d5c3c4dfd998dfd9" class="pricing-cta">Get started</a>
         </div>
 
       </div>
@@ -1058,23 +1075,7 @@
       </p>
       <div class="cta-email-box reveal">
         <div class="btn-primary" style="font-size:12px; letter-spacing:2px;">
-          <a href="mailto:hello@recurio.io" style="color:var(--navy); text-decoration:none;">Email hello@recurio.io →</a>
+          <a href="/cdn-cgi/l/email-protection#0f676a6363604f7d6a6c7a7d6660216660" style="color:var(--navy); text-decoration:none;">Email <span class="__cf_email__" data-cfemail="68000d040407281a0d0b1d1a0107460107">[email&#160;protected]</span> →</a>
         </div>
         <div class="cta-or">or DM us on Instagram @recurio.io</div>
-        <div class="cta-promise">We respond within 24 hours.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">
-      <div class="footer-logo-circle">R</div>
-      <span class="footer-logo-name">Recurio</span>
-    </div>
-    <p>© 2026 Recurio. All rights reserved.</p>
-    <p>hello@recurio.io</p>
-  </footer>
-
-  <script>
-    const 
+        <div class="cta-promise">We respond within 24 hours.
